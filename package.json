@@ -42,5 +42,15 @@
     "@types/node": "^22.0.0",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"
-  }
+  },
+  "author": "Gudela Jitendra",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jitendra-jitu/playwright-api-testing-toolkit.git"
+  },
+  "homepage": "https://github.com/jitendra-jitu/playwright-api-testing-toolkit#readme",
+  "bugs": {
+    "url": "https://github.com/jitendra-jitu/playwright-api-testing-toolkit/issues"
+  },
+  "sideEffects": false
 }
