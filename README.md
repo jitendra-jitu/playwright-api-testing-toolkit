@@ -1,5 +1,7 @@
 # Playwright API Testing Toolkit
 
+**Documentation:** [Project site](https://jitendra-jitu.github.io/playwright-api-testing-toolkit/) · [Issues](https://github.com/jitendra-jitu/playwright-api-testing-toolkit/issues) · [Contributing](CONTRIBUTING.md)
+
 [![CI](https://github.com/jitendra-jitu/playwright-api-testing-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/jitendra-jitu/playwright-api-testing-toolkit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
