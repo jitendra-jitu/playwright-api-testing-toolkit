@@ -1,8 +1,8 @@
-import type { APIRequestContext, APIResponse, RequestOptions } from "@playwright/test";
+import type { APIRequestContext, APIResponse } from "@playwright/test";
 
-export type ApiRequestOptions = Omit<RequestOptions, "data" | "form" | "multipart"> & {
-  data?: unknown;
-};
+// Derive the options type from the public APIRequestContext method signature.
+// This avoids importing Playwright's internal, non-exported request option types.
+export type ApiRequestOptions = NonNullable<Parameters<APIRequestContext["get"]>[1]>;
 
 /** Thin, composable wrapper around Playwright's APIRequestContext. */
 export class ApiClient {
