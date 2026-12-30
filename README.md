@@ -19,18 +19,15 @@ Playwright already provides capable API testing primitives. This toolkit adds a 
 
 ## Install
 
-```bash
-npm install playwright-api-testing-toolkit
-npm install --save-dev @playwright/test
-```
-
-The package is under initial development; until an npm release is published, install from source:
+**The npm package has not been published yet.** Until the first verified release is available, install the development version from source:
 
 ```bash
 git clone https://github.com/jitendra-jitu/playwright-api-testing-toolkit.git
 cd playwright-api-testing-toolkit
 npm install
 ```
+
+After the first npm release, installation will be available with `npm install playwright-api-testing-toolkit`.
 
 ## Quick start
 
