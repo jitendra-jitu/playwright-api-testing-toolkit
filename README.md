@@ -75,6 +75,27 @@ Never commit real tokens or credentials. Use environment variables locally and r
 | `expectJson` | Compare selected JSON fields |
 | `loadApiConfig` | Read API settings from environment variables |
 | `authHeaders` | Build a Bearer authorization header |
+| `pollUntil` | Poll an asynchronous probe until a condition is met, with a timeout and cancellation |
+| `PollTimeoutError` | Error raised when polling reaches its deadline |
+
+## Waiting for eventual consistency
+
+Some APIs accept a write before the updated state is immediately visible to reads. Use `pollUntil` to wait for that state without unbounded loops:
+
+```ts
+import { pollUntil } from "./src/index.js";
+
+const order = await pollUntil(
+  () => api.getJson<{ status: string }>("/orders/123"),
+  {
+    timeoutMs: 10_000,
+    intervalMs: 500,
+    predicate: value => value.status === "processed"
+  }
+);
+```
+
+Polling is bounded by `timeoutMs` and can be cancelled with an `AbortSignal`.
 
 ## Configuration
 
@@ -96,6 +117,7 @@ The sample Playwright test calls the public JSONPlaceholder demo API and require
 
 ## Roadmap
 
+- [x] Add bounded polling for eventual-consistency checks
 - [ ] Expand unit and integration test coverage
 - [ ] Add schema validation examples (Zod and JSON Schema)
 - [ ] Add bounded retry and polling utilities
