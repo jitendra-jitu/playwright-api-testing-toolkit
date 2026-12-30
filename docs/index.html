@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A lightweight TypeScript toolkit for REST API testing with Playwright Test.">
+  <meta name="theme-color" content="#111827">
+  <title>Playwright API Testing Toolkit</title>
+  <style>
+    :root{color-scheme:light dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:#0b1220;color:#e5e7eb}
+    *{box-sizing:border-box}body{margin:0;line-height:1.65}a{color:#93c5fd}.wrap{max-width:960px;margin:auto;padding:28px 22px 72px}
+    header{padding:64px 0 44px} .eyebrow{color:#86efac;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+    h1{font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.05;letter-spacing:-.04em;margin:.6rem 0 1.2rem}
+    .lead{font-size:1.2rem;color:#cbd5e1;max-width:720px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .button{display:inline-block;padding:10px 16px;border:1px solid #475569;border-radius:9px;text-decoration:none;font-weight:650}.primary{background:#2563eb;border-color:#2563eb;color:white}
+    section{border-top:1px solid #263449;padding:28px 0}h2{font-size:1.45rem}h3{margin-bottom:4px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{background:#111c2e;border:1px solid #263449;border-radius:12px;padding:18px}.muted{color:#aab8ca}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{overflow:auto;background:#111c2e;padding:18px;border-radius:10px;border:1px solid #263449}
+    footer{padding-top:26px;color:#94a3b8;font-size:.9rem}
+  </style>
+</head>
+<body><main class="wrap">
+<header>
+  <div class="eyebrow">Open source · MIT license · TypeScript</div>
+  <h1>Playwright API<br>Testing Toolkit</h1>
+  <p class="lead">A small, typed convenience layer for REST API testing with Playwright Test. Reuse request patterns, assert responses, and wait safely for eventually consistent resources—without adding a second HTTP client.</p>
+  <div class="actions">
+    <a class="button primary" href="https://github.com/jitendra-jitu/playwright-api-testing-toolkit">View source on GitHub</a>
+    <a class="button" href="https://github.com/jitendra-jitu/playwright-api-testing-toolkit/issues">Browse issues</a>
+    <a class="button" href="https://www.npmjs.com/package/playwright-api-testing-toolkit">npm package (publication pending)</a>
+  </div>
+</header>
+<section><h2>What it provides</h2><div class="grid">
+  <article class="card"><h3>Reusable API client</h3><p class="muted">Convenience methods for GET, POST, PUT, PATCH, DELETE and typed JSON responses.</p></article>
+  <article class="card"><h3>Consistent assertions</h3><p class="muted">Helpers for expected HTTP status, successful responses and selected JSON fields.</p></article>
+  <article class="card"><h3>Bounded polling</h3><p class="muted">Wait for eventual consistency with explicit timeouts, intervals and cancellation.</p></article>
+  <article class="card"><h3>Playwright-native</h3><p class="muted">Built on APIRequestContext; keep API checks alongside your existing Playwright tests.</p></article>
+</div></section>
+<section><h2>Quick start from source</h2><pre><code>git clone https://github.com/jitendra-jitu/playwright-api-testing-toolkit.git
+cd playwright-api-testing-toolkit
+npm install
+npm run typecheck
+npm test
+npm run build</code></pre><p class="muted">The first npm release is not published yet. Do not rely on the npm install link until a release is announced.</p></section>
+<section><h2>Who is it for?</h2><p>QA engineers and TypeScript developers who already use Playwright Test and want a lightweight shared convention for API checks. Playwright's own APIRequestContext remains fully capable; this toolkit is optional.</p></section>
+<section><h2>Contribute</h2><p>Bug reports, tests, documentation improvements and focused feature proposals are welcome. Read the <a href="https://github.com/jitendra-jitu/playwright-api-testing-toolkit/blob/main/CONTRIBUTING.md">contribution guide</a>, review <a href="https://github.com/jitendra-jitu/playwright-api-testing-toolkit/issues">open issues</a>, and discuss larger changes before implementing them.</p></section>
+<footer>Maintained independently by Gudela Jitendra. Not affiliated with Microsoft or the Playwright team. Licensed under MIT.</footer>
+</main></body></html>
