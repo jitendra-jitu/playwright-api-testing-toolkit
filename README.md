@@ -7,7 +7,7 @@
 
 A lightweight TypeScript toolkit for maintainable REST API testing with Playwright Test. Build reusable API clients, assert responses, handle eventual consistency, and keep API checks in the same TypeScript test workflow as your browser tests.
 
-> **Project status:** early development (0.1.0). The API may evolve before the first stable release. This project is not affiliated with Microsoft or the Playwright team. Feedback, bug reports, and contributions are welcome.
+> **Project status:** early development (0.1.0), published on npm. The API may evolve before the first stable release. This project is not affiliated with Microsoft or the Playwright team. Feedback, bug reports, and contributions are welcome.
 
 **Who is this for?** QA engineers and TypeScript developers who use Playwright Test and want reusable API testing helpers without adopting a separate HTTP client.
 
@@ -23,15 +23,19 @@ Playwright already provides capable API testing primitives. This toolkit adds a 
 
 ## Install
 
-**The npm package has not been published yet.** Until the first verified release is available, install the development version from source:
+Install the published package from npm:
+
+```bash
+npm install playwright-api-testing-toolkit
+```
+
+The current published version is `0.1.0`. To work on the source code locally, clone the repository:
 
 ```bash
 git clone https://github.com/jitendra-jitu/playwright-api-testing-toolkit.git
 cd playwright-api-testing-toolkit
 npm install
 ```
-
-After the first npm release, installation will be available with `npm install playwright-api-testing-toolkit`.
 
 ## Quick start
 
@@ -133,7 +137,7 @@ The sample Playwright test calls the public JSONPlaceholder demo API and require
 - [ ] Add schema validation examples (Zod and JSON Schema)
 - [ ] Add bounded retry and polling utilities
 - [ ] Add pagination helpers and request/response hooks
-- [ ] Publish to npm after API review and initial community feedback
+- [x] Publish the initial package to npm (`0.1.0`)
 
 ## Contributing
 
