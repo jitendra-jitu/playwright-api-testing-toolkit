@@ -7,7 +7,7 @@
 
 A lightweight TypeScript toolkit for maintainable REST API testing with Playwright Test. Build reusable API clients, assert responses, handle eventual consistency, and keep API checks in the same TypeScript test workflow as your browser tests.
 
-> **Project status:** early development (0.1.0), published on npm. The API may evolve before the first stable release. This project is not affiliated with Microsoft or the Playwright team. Feedback, bug reports, and contributions are welcome.
+> **Project status:** early development (0.1.1), published on npm. The API may evolve before the first stable release. This project is not affiliated with Microsoft or the Playwright team. Feedback, bug reports, and contributions are welcome.
 
 **Who is this for?** QA engineers and TypeScript developers who use Playwright Test and want reusable API testing helpers without adopting a separate HTTP client.
 
@@ -29,7 +29,7 @@ Install the published package from npm:
 npm install playwright-api-testing-toolkit
 ```
 
-The current published version is `0.1.0`. To work on the source code locally, clone the repository:
+The current published version is `0.1.1`. To work on the source code locally, clone the repository:
 
 ```bash
 git clone https://github.com/jitendra-jitu/playwright-api-testing-toolkit.git
@@ -41,7 +41,7 @@ npm install
 
 ```ts
 import { test, expect } from "@playwright/test";
-import { ApiClient, expectStatus } from "./src/index.js";
+import { ApiClient, expectStatus } from "playwright-api-testing-toolkit";
 
 test("retrieve a post", async ({ request }) => {
   const api = new ApiClient(request, "https://jsonplaceholder.typicode.com");
@@ -59,7 +59,7 @@ test("retrieve a post", async ({ request }) => {
 Pass authorization headers through Playwright's request options:
 
 ```ts
-import { ApiClient, authHeaders } from "./src/index.js";
+import { ApiClient, authHeaders } from "playwright-api-testing-toolkit";
 
 const api = new ApiClient(request, process.env.API_BASE_URL);
 const response = await api.get("/profile", {
@@ -92,7 +92,7 @@ Playwright's built-in API testing is the foundation and remains fully available.
 Some APIs accept a write before the updated state is immediately visible to reads. Use `pollUntil` to wait for that state without unbounded loops:
 
 ```ts
-import { pollUntil } from "./src/index.js";
+import { pollUntil } from "playwright-api-testing-toolkit";
 
 const order = await pollUntil(
   () => api.getJson<{ status: string }>("/orders/123"),
@@ -133,11 +133,11 @@ The sample Playwright test calls the public JSONPlaceholder demo API and require
 ## Roadmap
 
 - [x] Add bounded polling for eventual-consistency checks
-- [ ] Expand unit and integration test coverage
+- [x] Expand HTTP method and request-option integration coverage
 - [ ] Add schema validation examples (Zod and JSON Schema)
-- [ ] Add bounded retry and polling utilities
+- [x] Add bounded polling utility
 - [ ] Add pagination helpers and request/response hooks
-- [x] Publish the initial package to npm (`0.1.0`)
+- [x] Publish the package to npm (`0.1.1`)
 
 ## Contributing
 
