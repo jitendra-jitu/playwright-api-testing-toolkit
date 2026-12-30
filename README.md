@@ -3,9 +3,11 @@
 [![CI](https://github.com/jitendra-jitu/playwright-api-testing-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/jitendra-jitu/playwright-api-testing-toolkit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A lightweight TypeScript helper library for maintainable API tests using Playwright's native `APIRequestContext`.
+A lightweight TypeScript toolkit for maintainable REST API testing with Playwright Test. Build reusable API clients, assert responses, handle eventual consistency, and keep API checks in the same TypeScript test workflow as your browser tests.
 
-> **Project status:** early development (0.1.0). The toolkit is intentionally small and its public API may evolve. Feedback, bug reports, and contributions are welcome.
+> **Project status:** early development (0.1.0). The API may evolve before the first stable release. This project is not affiliated with Microsoft or the Playwright team. Feedback, bug reports, and contributions are welcome.
+
+**Who is this for?** QA engineers and TypeScript developers who use Playwright Test and want reusable API testing helpers without adopting a separate HTTP client.
 
 ## Why this project?
 
@@ -61,6 +63,10 @@ const response = await api.get("/profile", {
 
 Never commit real tokens or credentials. Use environment variables locally and repository secrets in CI.
 
+## Why use this instead of calling Playwright directly?
+
+Playwright's built-in API testing is the foundation and remains fully available. This toolkit is an optional convenience layer for teams that want a shared client, consistent non-2xx errors, reusable assertions, environment configuration, and bounded polling in one small package. If your project does not need these conventions, using Playwright's native `request` fixture directly is a good choice.
+
 ## Features
 
 | Export | Purpose |
@@ -100,6 +106,12 @@ Polling is bounded by `timeoutMs` and can be cancelled with an `AbortSignal`.
 - `API_TOKEN` — optional bearer token
 - `API_TIMEOUT` — optional positive timeout in milliseconds
 
+## Examples and guides
+
+- [Basic API test](examples/basic-api.spec.ts) — make a request and assert the response.
+- [Authenticated API client](examples/authenticated-api.spec.ts) — pass bearer credentials from environment variables.
+- [Polling for eventual consistency](#waiting-for-eventual-consistency) — wait for an API resource to reach a target state with a deadline.
+
 ## Development
 
 ```bash
@@ -123,7 +135,7 @@ The sample Playwright test calls the public JSONPlaceholder demo API and require
 
 ## Contributing
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Bug reports and feature requests are welcome.
+Contributions are welcome, including documentation improvements, reproducible bug reports, tests, and carefully scoped features. Please read [CONTRIBUTING.md](CONTRIBUTING.md), check the [open issues](https://github.com/jitendra-jitu/playwright-api-testing-toolkit/issues), and comment before starting substantial work. First-time contributors are welcome; please ask questions if an issue is unclear.
 
 ## Security
 
