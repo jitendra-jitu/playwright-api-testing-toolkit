@@ -5,7 +5,10 @@ test("calls an authenticated API", async ({ request }) => {
   const baseUrl = process.env.API_BASE_URL;
   const token = process.env.API_TOKEN;
 
-  test.skip(!baseUrl || !token, "Set API_BASE_URL and API_TOKEN to run this example.");
+  if (!baseUrl || !token) {
+    test.skip(true, "Set API_BASE_URL and API_TOKEN to run this example.");
+    return;
+  }
 
   const api = new ApiClient(request, baseUrl);
   const response = await api.get("/profile", {
