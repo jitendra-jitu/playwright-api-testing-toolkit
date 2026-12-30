@@ -1,6 +1,10 @@
-import type { APIRequestContext, APIResponse, RequestOptions } from "@playwright/test";
+import type {
+  APIRequestContext,
+  APIRequestOptions as PlaywrightRequestOptions,
+  APIResponse
+} from "@playwright/test";
 
-export type ApiRequestOptions = Omit<RequestOptions, "data" | "form" | "multipart"> & {
+export type ApiRequestOptions = Omit<PlaywrightRequestOptions, "data" | "form" | "multipart"> & {
   data?: unknown;
 };
 
