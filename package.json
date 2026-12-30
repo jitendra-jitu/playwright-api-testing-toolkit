@@ -1,6 +1,6 @@
 {
   "name": "playwright-api-testing-toolkit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A lightweight, typed API testing toolkit built on Playwright APIRequestContext.",
   "license": "MIT",
   "type": "module",
