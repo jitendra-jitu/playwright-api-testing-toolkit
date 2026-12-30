@@ -17,8 +17,16 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
-      - run: npm install
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
-      - run: npm publish --provenance --access public
+      # npm trusted publishing requires a recent npm CLI with OIDC support.
+      - name: Update npm CLI
+        run: npm install --global npm@latest
+      - name: Install dependencies
+        run: npm install
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Publish with provenance
+        run: npm publish --provenance --access public
